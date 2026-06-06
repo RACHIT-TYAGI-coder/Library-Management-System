@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+</head>
+    <link rel="stylesheet" href="app.css">
+<body>
+    <div class="container">
+        <header>
+            <h1><span class="logo">📚</span><span>Library Management System</span></h1>
+            <p class="subtitle">Manage books, members, and transactions efficiently</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('dashboard')">Dashboard</button>
+            <button class="tab" onclick="switchTab('books')">Books</button>
+            <button class="tab" onclick="switchTab('members')">Members</button>
+            <button class="tab" onclick="switchTab('transactions')">Issue/Return</button>
+            <button class="tab" onclick="switchTab('history')">Transaction History</button>
+        </div>
+
+        <!-- Dashboard Tab -->
+        <div id="dashboard" class="tab-content active">
+            <div style="text-align: center; margin-bottom: 20px;">
+                <button class="btn btn-secondary" onclick="loadSampleData()" style="margin: 0 auto;">📚 Load Sample Data (For Testing)</button>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalBooks">0</div>
+                    <div class="stat-label">Total Books</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="availableBooks">0</div>
+                    <div class="stat-label">Available Books</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalMembers">0</div>
+                    <div class="stat-label">Total Members</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="issuedBooks">0</div>
+                    <div class="stat-label">Books Issued</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 style="margin-bottom: 16px;">Recent Transactions</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Book</th>
+                                <th>Member</th>
+                                <th>Issue Date</th>
+                                <th>Due Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentTransactions">
+                            <tr>
+                                <td colspan="5" class="empty-state">No transactions yet</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Books Tab -->
+        <div id="books" class="tab-content">
+            <div class="card">
+                <h2 style="margin-bottom: 16px;">Add New Book</h2>
+                <div id="bookAlert"></div>
+                <form id="addBookForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bookTitle">Book Title *</label>
+                            <input type="text" id="bookTitle" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="bookAuthor">Author *</label>
+                            <input type="text" id="bookAuthor" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bookISBN">ISBN *</label>
+                            <input type="text" id="bookISBN" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="bookCategory">Category</label>
+                            <select id="bookCategory">
+                                <option value="Fiction">Fiction</option>
+                                <option value="Non-Fiction">Non-Fiction</option>
+                                <option value="Science">Science</option>
+                                <option value="Technology">Technology</option>
+                                <option value="History">History</option>
+                                <option value="Biography">Biography</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="bookCopies">Number of Copies *</label>
+                            <input type="number" id="bookCopies" min="1" value="1" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Book</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2 style="margin-bottom: 16px;">Book Inventory</h2>
+                <div class="search-bar">
+                    <input type="text" id="bookSearch" placeholder="Search by title, author, or ISBN...">
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ISBN</th>
+                                <th>Title</th>
+                                <th>Author</th>
+                                <th>Category</th>
+                                <th>Total Copies</th>
+                                <th>Available</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="booksTable">
+                            <tr>
+                                <td colspan="8" class="empty-state">No books in inventory. Add your first book above!</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Members Tab -->
+        <div id="members" class="tab-content">
+            <div class="card">
+                <h2 style="margin-bottom: 16px;">Add New Member</h2>
+                <div id="memberAlert"></div>
+                <form id="addMemberForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="memberName">Full Name *</label>
+                            <input type="text" id="memberName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="memberEmail">Email *</label>
+                            <input type="text" id="memberEmail" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="memberPhone">Phone Number *</label>
+                            <input type="text" id="memberPhone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="memberType">Member Type</label>
+                            <select id="memberType">
+                                <option value="Student">Student</option>
+                                <option value="Faculty">Faculty</option>
+                                <option value="Staff">Staff</option>
+                                <option value="Public">Public</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Member</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2 style="margin-bottom: 16px;">Members List</h2>
+                <div class="search-bar">
+                    <input type="text" id="memberSearch" placeholder="Search by name, email, or member ID...">
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Member ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Type</th>
+                                <th>Books Issued</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="membersTable">
+                            <tr>
+                                <td colspan="7" class="empty-state">No members registered. Add your first member above!</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Transactions Tab -->
+        <div id="transactions" class="tab-content">
+            <div class="card">
+                <h2 style="margin-bottom: 16px;">Issue Book</h2>
+                <div id="issueAlert"></div>
+                <form id="issueBookForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="issueMember">Select Member *</label>
+                            <select id="issueMember" required>
+                                <option value="">-- Select Member --</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="issueBook">Select Book *</label>
+                            <select id="issueBook" required>
+                                <option value="">-- Select Book --</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="issueDate">Issue Date *</label>
+                            <input type="date" id="issueDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="dueDate">Due Date *</label>
+                            <input type="date" id="dueDate" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Issue Book</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2 style="margin-bottom: 16px;">Active Transactions</h2>
+                <div class="search-bar">
+                    <input type="text" id="transactionSearch" placeholder="Search by book, member, or transaction ID...">
+                    <select id="transactionStatusFilter">
+                        <option value="all">All Status</option>
+                        <option value="Active">Active</option>
+                        <option value="Overdue">Overdue</option>
+                    </select>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Transaction ID</th>
+                                <th>Book</th>
+                                <th>Member</th>
+                                <th>Issue Date</th>
+                                <th>Due Date</th>
+                                <th>Days Overdue</th>
+                                <th>Fine</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactionsTable">
+                            <tr>
+                                <td colspan="9" class="empty-state">No active transactions</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Transaction History Tab -->
+        <div id="history" class="tab-content">
+            <div class="card">
+                <h2 style="margin-bottom: 16px;">Transaction History</h2>
+                <div class="search-bar">
+                    <input type="text" id="historySearch" placeholder="Search by book, member, or transaction ID...">
+                    <select id="historyStatusFilter">
+                        <option value="all">All Status</option>
+                        <option value="Active">Active</option>
+                        <option value="Overdue">Overdue</option>
+                        <option value="Returned">Returned</option>
+                    </select>
+                    <input type="date" id="historyDateFrom" placeholder="From Date">
+                    <input type="date" id="historyDateTo" placeholder="To Date">
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Transaction ID</th>
+                                <th>Book</th>
+                                <th>Member</th>
+                                <th>Issue Date</th>
+                                <th>Due Date</th>
+                                <th>Return Date</th>
+                                <th>Fine Paid</th>
+                                <th>Renewals</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTable">
+                            <tr>
+                                <td colspan="9" class="empty-state">No transaction history</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Manage Copies Modal -->
+    <div id="manageCopiesModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Manage Book Copies</h2>
+                <span class="modal-close" onclick="closeManageCopiesModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="manageCopiesAlert"></div>
+                <div class="book-info" id="manageCopiesBookInfo"></div>
+                
+                <div class="simple-copies-form">
+                    <div class="form-group">
+                        <label>Number of Copies</label>
+                        <input type="number" id="copiesInput" min="1" placeholder="Enter number" value="">
+                    </div>
+                    <div class="simple-actions">
+                        <button type="button" class="btn btn-primary" onclick="handleAddCopies()">➕ Add</button>
+                        <button type="button" class="btn btn-secondary" onclick="handleRemoveCopies()">➖ Remove</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
